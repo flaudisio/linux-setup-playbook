@@ -6,6 +6,9 @@ resticprofile_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64'
 resticprofile_dl_url: >-
   https://github.com/creativeprojects/resticprofile/releases/download/v{{ resticprofile_version }}/resticprofile_{{ resticprofile_version }}_linux_{{ resticprofile_dl_arch }}.tar.gz
 
+resticprofile_sha256sums_url: >-
+  https://github.com/creativeprojects/resticprofile/releases/download/v{{ resticprofile_version }}/checksums.txt
+
 resticprofile_bin_path: /usr/local/bin/resticprofile
 
 resticprofile_symlink_name: ""

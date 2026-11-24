@@ -13,9 +13,11 @@ renders its profiles, log rotation and systemd schedules.
 Available variables are listed below, along with default values (see `defaults/main.yml`):
 
 ```yaml
-# Version to install.
+# Version to install, and the checksums file the archive is verified against.
 resticprofile_version: 0.35.0
 resticprofile_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
+resticprofile_sha256sums_url: >-
+  https://github.com/creativeprojects/resticprofile/releases/download/v{{ resticprofile_version }}/checksums.txt
 
 # Binary location, and an optional extra name to symlink to it.
 resticprofile_bin_path: /usr/local/bin/resticprofile
