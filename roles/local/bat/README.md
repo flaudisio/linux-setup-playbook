@@ -12,7 +12,7 @@ None.
 Available variables are listed below, along with default values (see `defaults/main.yml`):
 
 ```yaml
-bat_version: 0.26.1
+bat_version: 0.27.0
 
 bat_package_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
 
@@ -47,7 +47,7 @@ None.
   roles:
     - role: bat
       vars:
-        bat_version: 0.26.1
+        bat_version: 0.27.0
         bat_config_content: |
           --map-syntax "**/.kube/config:YAML"
 ```
