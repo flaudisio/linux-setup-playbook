@@ -5,8 +5,8 @@ renders its profiles, log rotation and systemd schedules.
 
 ## Requirements
 
-- The `restic` binary in `PATH`, or `restic-binary` in the global profile settings: the role
-  schedules restic jobs but does not install restic.
+- The `restic` binary in `PATH`, or `restic-binary` in the global profile settings; the role does
+  not install it.
 
 ## Role Variables
 

@@ -4,7 +4,7 @@ Ansible role that installs [restic](https://restic.net) and configures its bash 
 
 ## Requirements
 
-- The `community.general` collection, for the file capabilities module.
+- The `community.general` collection.
 
 ## Role Variables
 
