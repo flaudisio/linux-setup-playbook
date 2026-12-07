@@ -43,6 +43,7 @@
       ansible.builtin.file:
         path: "{{ _temp_dir.path }}"
         state: absent
+      diff: false
 
 - name: Set binary file permissions
   ansible.builtin.file:

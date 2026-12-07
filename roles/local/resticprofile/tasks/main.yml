@@ -41,6 +41,7 @@
       ansible.builtin.file:
         path: "{{ _temp_dir.path }}"
         state: absent
+      diff: false
 
 - name: Create symlink to binary
   ansible.builtin.file:

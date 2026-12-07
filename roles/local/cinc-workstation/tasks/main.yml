@@ -62,3 +62,4 @@
       ansible.builtin.file:
         path: "{{ _temp_dir.path }}"
         state: absent
+      diff: false
