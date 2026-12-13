@@ -12,7 +12,7 @@ None.
 Available variables are listed below, along with default values (see `defaults/main.yml`):
 
 ```yaml
-rclone_version: 1.75.1
+rclone_version: 1.76.1
 
 rclone_package_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
 
