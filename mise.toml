@@ -47,6 +47,8 @@ description = "Remove Ansible installation artifacts (virtualenv, external colle
 run = [
   "rm -rf -- '{{ vars.VENV_DIR }}'",
   "git clean -fdx -- '{{ vars.COLLECTIONS_PATH }}' '{{ vars.ROLES_PATH }}'",
+  "rm -rf -- .ansible",
+  "find . -type d -name __pycache__ -prune -print -exec rm -rf -- {} +",
 ]
 
 [tasks.install]
