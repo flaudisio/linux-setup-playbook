@@ -105,6 +105,10 @@ packages_apt_install:
   - xdotool
   - zenity
 
+packages_apt_debs:
+  - https://github.com/anomalyco/darkline/releases/download/v1.5.17/darkline-1.5.17-linux-x64.deb
+  - https://github.com/usebruno/bruno/releases/download/v4.4.0/bruno_4.4.0_amd64_linux.deb
+
 packages_apt_remove:
   - command-not-found
   - gnome-software
