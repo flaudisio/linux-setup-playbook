@@ -264,6 +264,10 @@ xubuntu_fonts_archives:
     url: https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip
     include_files:
       - fonts/*
+  - name: OpenMono
+    url: https://github.com/anomalyco/openmono/releases/download/v1.002/OpenMono-1.002.zip
+    include_files:
+      - "*/ttf/*"
 
 xubuntu_system_default_font: Noto Sans 9
 xubuntu_system_monospace_font: DejaVu Sans Mono 10
