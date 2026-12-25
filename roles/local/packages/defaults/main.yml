@@ -6,6 +6,11 @@ packages_apt_remove: []
 packages_apt_purge: true
 packages_apt_autoremove: false
 
+# packages_apt_debs:
+#   - /tmp/example.deb
+#   - https://example.com/example.deb
+packages_apt_debs: []
+
 # packages_apt_pin_versions:
 #   - package: alloy
 #     version: 1.16.1

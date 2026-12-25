@@ -15,6 +15,7 @@ Available variables are listed below, along with default values (see `defaults/m
 # APT
 
 packages_apt_install: []
+packages_apt_debs: []
 packages_apt_remove: []
 packages_apt_purge: true
 packages_apt_autoremove: false
@@ -46,6 +47,7 @@ packages_pipx_install: []
 packages_post_commands: []
 ```
 
+Each `packages_apt_debs` item is a local path or URL to a `.deb` package to install.
 Each `packages_snap_install` item is a package name or a dict with `name`, `channel`, `classic`,
 `dangerous`, `options` and `state`; each `packages_pipx_install` item is a package name or a dict
 with `name`, `source`, `global` and `state`. Each `packages_post_commands` item is a command string

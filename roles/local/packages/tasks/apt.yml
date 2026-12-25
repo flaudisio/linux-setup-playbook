@@ -12,6 +12,13 @@
     state: present
   tags: packages:apt:install
 
+- name: Install APT packages from .deb files
+  ansible.builtin.apt:
+    deb: "{{ item }}"
+    state: present
+  loop: "{{ packages_apt_debs }}"
+  tags: packages:apt:debs
+
 - name: Remove defined APT packages
   ansible.builtin.apt:
     name: "{{ packages_apt_remove }}"
