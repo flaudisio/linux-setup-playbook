@@ -4,6 +4,6 @@ This directory contains [roles](https://docs.ansible.com/ansible/latest/playbook
 in the following directories:
 
 - `local/`: roles developed and maintained in this repository.
-- `public/`: roles installed via Ansible Galaxy (as defined by the [`requirements.yml`](../requirements.yml) file).
+- `public/`: roles pinned in the [`requirements.yml`](../requirements.yml) file.
 
 For the installation instructions of public roles, see the [repository README](../README.md).
