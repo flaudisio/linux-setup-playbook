@@ -22,6 +22,10 @@ repos:
       - id: check-ansible-galaxy-requirements
   - repo: local
     hooks:
+      - id: betterleaks
+        name: detect hardcoded secrets
+        entry: betterleaks dir --redact --no-banner -c .betterleaks.toml
+        language: system
       - id: sops-encrypted
         name: secrets must be SOPS-encrypted
         language: system

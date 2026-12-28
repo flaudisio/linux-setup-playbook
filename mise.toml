@@ -1,5 +1,6 @@
 [tools]
 age = "1.3"
+betterleaks = "1"
 doppler = "3"
 prek = "latest"
 python = "3.14"
