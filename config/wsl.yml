@@ -43,6 +43,9 @@ packages_apt_install:
   - unar
   - unzip
 
+# The common .deb packages (darkline, bruno) are desktop applications.
+packages_apt_debs: []
+
 # git-gui, gitk and qgit are desktop applications.
 git_extra_packages:
   - git-doc
