@@ -16,13 +16,13 @@ jobs:
     outputs:
       roles: ${{ steps.roles.outputs.roles }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
       - name: Detect changed role and shared files
         id: changed
         if: github.event_name != 'workflow_dispatch'
-        uses: tj-actions/changed-files@v47
+        uses: tj-actions/changed-files@24d32ffd492484c1d75e0c0b894501ddb9d30d62 # v47
         with:
           files: |
             roles/local/**
@@ -77,8 +77,8 @@ jobs:
       matrix:
         role: ${{ fromJSON(needs.detect-changes.outputs.roles) }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: jdx/mise-action@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5
       - name: Install project dependencies
         run: mise run install
       - name: Run the role scenario
