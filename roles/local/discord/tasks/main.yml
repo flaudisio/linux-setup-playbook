@@ -23,14 +23,16 @@
         discord_package_url: "{{ _api_uri.url }}"
         # Extract latest version from URL
         discord_target_version: "{{
-          _api_uri.url | regex_search('discord-([0-9]+\\.[0-9]+\\.[0-9]+)\\.deb$', '\\1') | default([''], true) | first
+          _api_uri.url | regex_search('/([0-9]+\\.[0-9]+\\.[0-9]+)/[^/]+\\.deb$', '\\1') | default([''], true) | first
         }}"
       when: discord_version == "latest"
 
     - name: Set variables for pinned version
       ansible.builtin.set_fact:
         # Reuse download URL structure
-        discord_package_url: "{{ _api_uri.url | regex_replace('[0-9]+\\.[0-9]+\\.[0-9]+', discord_version) }}"
+        discord_package_url: "{{
+          _api_uri.url | regex_replace('/([0-9]+\\.[0-9]+\\.[0-9]+)/', '/' ~ discord_version ~ '/')
+        }}"
         discord_target_version: "{{ discord_version }}"
       when: discord_version != "latest"
 
