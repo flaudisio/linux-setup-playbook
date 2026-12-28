@@ -8,8 +8,12 @@ Ansible playbooks that provision this machine (Xubuntu 24.04). Inventory uses
 - `mise` manages tools and is the task runner. Python venv `.venv` is auto-created by mise.
 - `mise run install` (alias `i`): install hashed venv deps + git-pinned roles/collections. Re-run
   after editing `requirements.in`, `requirements.txt` or `requirements.yml`.
-- `mise run lint`: runs `prek` (the pre-commit successor) against all files. Config stays in
-  `.pre-commit-config.yaml`. A `prek` git hook also runs on every commit.
+- `mise run lint`: runs `prek` (the pre-commit successor) against all files, including yamllint,
+  markdownlint, shellcheck, private-key detection, betterleaks and the SOPS-encryption check. Config
+  stays in `.pre-commit-config.yaml`; a `prek` git hook also runs on every commit. It does not run
+  `ansible-lint`.
+- `mise run lint:docs`: fails when a backticked Markdown path does not exist;
+  `scripts/check-doc-paths.py` scans tracked docs. CI runs it in `.github/workflows/lint.yml`.
 - `mise run test:role`: runs `molecule test` for the role in the current directory, and fails
   immediately when it has no `molecule/default/molecule.yml`. `molecule` and
   `molecule-plugins[docker]` come from `requirements.txt`, so `mise run install` provides them;
@@ -64,6 +68,7 @@ Ansible playbooks that provision this machine (Xubuntu 24.04). Inventory uses
   `.gitkeep`/`README.md` are tracked). Do not edit or commit into them.
 - Roles are referenced by bare name; resolution order is `roles_path = roles/public:roles/local`
   (see `ansible.cfg`).
+- `scripts/check-doc-paths.py`: Markdown path checker used by `mise run lint:docs`.
 - Variable precedence: `config/common.yml` -> `config/wsl.yml` (WSL only) ->
   `config/local.yml` (per-machine overrides) -> `host_vars/localhost/secrets.sops.yml`
   (SOPS-encrypted secrets). Per-role examples live in each role's `defaults/main.yml`.
@@ -118,5 +123,11 @@ collections trips its semver check, while `mise run install` already installs th
 
 - YAML: 2-space indent, wrapping/lint via `yamllint --strict`. Max line length is **140** (not
   100); `roles/*/*/defaults/**` and `roles/*/*/vars/**` are exempt from the length rule.
-- Markdown wraps at 100 (`.editorconfig`).
+- Markdown wraps at 100 and is linted with `markdownlint-cli2` (`.markdownlint.yml`,
+  `.editorconfig`); code blocks are exempt from the line-length rule.
+- Shell scripts are linted with `shellcheck`; private keys are rejected by pre-commit.
+- GitHub Actions steps pin third-party actions to full commit SHAs with the release tag in a
+  trailing comment; `sha_pinning_required` is enabled on the repository.
+- Dependabot updates `github-actions`, `pip` and `pre-commit`; `ansible-core` 2.22.* stays ignored
+  in `.github/dependabot.yml` until manually tested.
 - Commits follow Conventional Commits (see `git log`).
