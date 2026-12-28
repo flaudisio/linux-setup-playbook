@@ -61,12 +61,13 @@ run = "uv pip compile requirements.in --generate-hashes --universal --custom-com
 [tasks.install]
 description = "Install dependencies"
 alias = "i"
+# --offline/--no-deps: fail instead of resolving missing pinned deps from Galaxy.
 # --force: existing collections report release versions, so ansible-galaxy fails comparing them
 # against commit-hash pins on re-runs.
 run = [
   "uv pip install --require-hashes -r requirements.txt",
-  "ansible-galaxy collection install --force --upgrade --requirements-file requirements.yml --collections-path '{{ vars.COLLECTIONS_PATH }}'",
-  "ansible-galaxy role install --role-file requirements.yml --roles-path '{{ vars.ROLES_PATH }}'",
+  "ansible-galaxy collection install --offline --force --requirements-file requirements.yml --collections-path '{{ vars.COLLECTIONS_PATH }}'",
+  "ansible-galaxy role install --no-deps --force --role-file requirements.yml --roles-path '{{ vars.ROLES_PATH }}'",
 ]
 
 [tasks.show-env]

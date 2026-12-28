@@ -107,10 +107,12 @@ not from Galaxy. Pin `version` to the release commit hash and keep the tag in a 
 Resolve tags with `git ls-remote --tags <repo>` (use the peeled `^{}` commit for annotated tags) and
 bump the hash and tag comment together. Roles also need `name` and `scm: git`. List transitive
 collections explicitly as well: `ansible-galaxy` otherwise resolves collection dependencies from
-Galaxy. Do not configure Galaxy server variables; `ANSIBLE_CONFIG` in `mise.toml` points every
-Ansible and molecule subprocess at `ansible.cfg`, so collection lookups stay in `collections/` and
-never fall back to Galaxy. `ansible-lint` runs with `--offline` because reinstalling commit-pinned
-git collections trips its semver check, while `mise run install` already installs them.
+Galaxy. `mise run install` passes `--offline` to collection install and `--no-deps` to role install,
+so a missing pinned transitive collection or role fails instead of silently coming from Galaxy. Do
+not configure Galaxy server variables; `ANSIBLE_CONFIG` in `mise.toml` points every Ansible and
+molecule subprocess at `ansible.cfg`, so collection lookups stay in `collections/` and never fall
+back to Galaxy. `ansible-lint` runs with `--offline` because reinstalling commit-pinned git
+collections trips its semver check, while `mise run install` already installs them.
 
 ## Conventions
 
