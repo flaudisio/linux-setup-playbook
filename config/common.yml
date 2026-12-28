@@ -106,7 +106,7 @@ packages_apt_install:
   - zenity
 
 packages_apt_debs:
-  - https://github.com/anomalyco/darkline/releases/download/v1.5.17/darkline-1.5.17-linux-x64.deb
+  - https://github.com/anomalyco/darkline/releases/download/v1.8.2/darkline-1.8.2-linux-x64.deb
   - https://github.com/usebruno/bruno/releases/download/v4.4.0/bruno_4.4.0_amd64_linux.deb
 
 packages_apt_remove:
