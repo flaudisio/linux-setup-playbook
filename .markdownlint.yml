@@ -1,0 +1,34 @@
+---
+# References:
+# - https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+# - https://github.com/DavidAnson/markdownlint/blob/main/schema/.markdownlint.yaml
+# - https://github.com/igorshubovych/markdownlint-cli#configuration
+
+default: true
+
+code-block-style: false
+commands-show-output: false
+first-line-h1:
+  front_matter_title: ""  # Ensure an H1 title exists even with a front matter
+heading-style:
+  style: atx
+hr-style:
+  style: "---"
+line-length:
+  line_length: 100
+  heading_line_length: 80
+  code_block_line_length: 100
+  code_blocks: false
+  strict: false
+no-bare-urls: false
+no-duplicate-heading:
+  siblings_only: true
+no-trailing-punctuation:
+  punctuation: ".,;:。，；：！？"  # Note: '!' and '?' are allowed
+single-title:
+  front_matter_title: ""  # Disabled if there's a front matter
+table-column-style: false
+ul-indent:
+  indent: 2
+ul-style:
+  style: dash

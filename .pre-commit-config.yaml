@@ -6,6 +6,7 @@ repos:
       - id: check-added-large-files
       - id: check-executables-have-shebangs
       - id: check-merge-conflict
+      - id: detect-private-key
       - id: end-of-file-fixer
       - id: fix-byte-order-marker
       - id: mixed-line-ending
@@ -16,6 +17,15 @@ repos:
     hooks:
       - id: yamllint
         entry: yamllint --strict
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: f9ea9a3fc0aa417e7aa0eef0d2477acbc75278c3  # frozen: v0.25.0
+    hooks:
+      - id: markdownlint-cli2
+  - repo: https://github.com/gruntwork-io/pre-commit
+    rev: 40f924cd642f5dc98d12bd97b07f3752223553da  # frozen: v0.1.30
+    hooks:
+      - id: shellcheck
+        exclude: \.j2$
   - repo: https://github.com/flaudisio/pre-commit-hooks
     rev: 57d67258d874ce801c1bfe72d6303e91e26c26e3  # frozen: v0.13.0
     hooks:

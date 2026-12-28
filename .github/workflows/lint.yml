@@ -19,5 +19,7 @@ jobs:
         run: mise run install
       - name: Run lint
         run: mise run lint
+      - name: Run lint:docs
+        run: mise run lint:docs
       - name: Run ansible-lint
         run: mise run lint:ansible

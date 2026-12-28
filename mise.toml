@@ -31,6 +31,10 @@ description = "Run ansible-lint"
 # reinstalls requirements; mise run install already installs them from requirements.yml.
 run = "SOPS_ANSIBLE_AWX_DISABLE_VARS_PLUGIN_TEMPORARILY=1 ansible-lint --offline"
 
+[tasks."lint:docs"]
+description = "Fail if a markdown doc references a path that does not exist"
+run = "./scripts/check-doc-paths.py"
+
 [tasks."test:role"]
 description = "Run the molecule scenario of the role in the current directory"
 run = [

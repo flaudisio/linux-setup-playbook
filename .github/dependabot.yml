@@ -10,6 +10,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Ansible 2.22 needs manual testing before adoption.
+      - dependency-name: ansible-core
+        versions: ["2.22.*"]
   - package-ecosystem: pre-commit
     directory: /
     schedule:
