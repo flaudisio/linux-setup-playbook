@@ -6,8 +6,8 @@ Ansible playbooks that provision this machine (Xubuntu 24.04). Inventory uses
 ## Tooling
 
 - `mise` manages tools and is the task runner. Python venv `.venv` is auto-created by mise.
-- `mise run install` (alias `i`): install Ansible + Galaxy deps. Re-run after editing
-  `requirements.txt` or `requirements.yml`.
+- `mise run install` (alias `i`): install hashed venv deps + git-pinned roles/collections. Re-run
+  after editing `requirements.in`, `requirements.txt` or `requirements.yml`.
 - `mise run lint`: runs `prek` (the pre-commit successor) against all files. Config stays in
   `.pre-commit-config.yaml`. A `prek` git hook also runs on every commit.
 - `mise run test:role`: runs `molecule test` for the role in the current directory, and fails
@@ -78,9 +78,41 @@ Ansible playbooks that provision this machine (Xubuntu 24.04). Inventory uses
   `SOPS_AGE_KEY_FILE` (set in `mise.toml`). Every machine that runs `personal.yml` or
   `work.yml` needs it.
 - Edit secrets with `sops host_vars/localhost/secrets.sops.yml`. CI has no key, so `mise run
-  lint:ansible` sets `SOPS_ANSIBLE_AWX_DISABLE_VARS_PLUGIN_TEMPORARILY=1`.
+  lint:ansible` sets `SOPS_ANSIBLE_AWX_DISABLE_VARS_PLUGIN_TEMPORARILY=1` and runs with
+  `--offline`.
 - Secrets that must not be committed go in `host_vars/localhost/local.sops.yml` (gitignored); the
   same plugin loads it.
+
+## Python dependencies
+
+`requirements.in` declares top-level Python dependencies and their rationale; `requirements.txt` is
+the generated lockfile with every transitive package pinned and hashed. Never edit
+`requirements.txt` by hand: change `requirements.in` and run `mise run requirements:lock` (pass
+`--upgrade` to re-resolve versions). Resolution uses the Python version pinned in `mise.toml`.
+`mise run install` uses `uv pip install --require-hashes`, so every artifact is verified against the
+recorded SHA-256 hash.
+
+## External dependencies
+
+`requirements.yml` installs every external collection and role directly from its GitHub repository,
+not from Galaxy. Pin `version` to the release commit hash and keep the tag in a trailing comment:
+
+```yaml
+- name: ansible.posix
+  source: https://github.com/ansible-collections/ansible.posix.git
+  type: git
+  version: e98d9a0756458be1ac710988498000973889075c  # tag 2.2.2
+```
+
+Resolve tags with `git ls-remote --tags <repo>` (use the peeled `^{}` commit for annotated tags) and
+bump the hash and tag comment together. Roles also need `name` and `scm: git`. List transitive
+collections explicitly as well: `ansible-galaxy` otherwise resolves collection dependencies from
+Galaxy. `mise run install` passes `--offline` to collection install and `--no-deps` to role install,
+so a missing pinned transitive collection or role fails instead of silently coming from Galaxy. Do
+not configure Galaxy server variables; `ANSIBLE_CONFIG` in `mise.toml` points every Ansible and
+molecule subprocess at `ansible.cfg`, so collection lookups stay in `collections/` and never fall
+back to Galaxy. `ansible-lint` runs with `--offline` because reinstalling commit-pinned git
+collections trips its semver check, while `mise run install` already installs them.
 
 ## Conventions
 

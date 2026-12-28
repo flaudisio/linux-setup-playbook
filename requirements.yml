@@ -1,12 +1,28 @@
 ---
 collections:
   - name: ansible.posix
-    version: 2.2.2
+    source: https://github.com/ansible-collections/ansible.posix.git
+    type: git
+    version: e98d9a0756458be1ac710988498000973889075c  # tag 2.2.2
+  - name: community.docker
+    source: https://github.com/ansible-collections/community.docker.git
+    type: git
+    version: 6be1a09bebd60cb5d07e4f4753b2f393e44fe0e2  # tag 5.4.0
   - name: community.general
-    version: 13.5.0
+    source: https://github.com/ansible-collections/community.general.git
+    type: git
+    version: bbe4fa1a88a60db1000e18982849b4c54fa84fe0  # tag 13.5.0
+  - name: community.library_inventory_filtering_v1
+    source: https://github.com/ansible-collections/community.library_inventory_filtering.git
+    type: git
+    version: 5f70dd8678885157cb186e8b64382a30cab3e12f  # tag 1.1.5
   - name: community.sops
-    version: 2.5.0
+    source: https://github.com/ansible-collections/community.sops.git
+    type: git
+    version: ceae3fc96954dd773b6c8046059f7b36b45087fa  # tag 2.5.0
 
 roles:
-  - src: geerlingguy.docker
-    version: 8.0.0
+  - name: geerlingguy.docker
+    src: https://github.com/geerlingguy/ansible-role-docker.git
+    scm: git
+    version: 1d3968dbf0df48515ffda0f6561cbd25206f502a  # tag 8.0.0
