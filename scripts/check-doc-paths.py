@@ -149,6 +149,19 @@ def resolve(token: str, doc_dir: pathlib.Path) -> tuple[bool, bool]:
     return any(pathlib.Path(p).exists() for p in candidates(token, doc_dir)), False
 
 
+def is_ignored(token: str, doc_dir: pathlib.Path) -> bool:
+    """Treat gitignored user-created paths as valid absent references in CI."""
+    bare = strip_trailing(token)
+    for path in (bare, str(doc_dir / bare)):
+        check = subprocess.run(
+            ["git", "check-ignore", "-q", "--no-index", "--", path],
+            capture_output=True,
+        )
+        if check.returncode == 0:
+            return True
+    return False
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check doc path references resolve.")
     parser.add_argument("--list", action="store_true", help="print resolved spans too")
@@ -173,6 +186,8 @@ def main() -> int:
                 if ok:
                     if args.list:
                         print(f"  ok   {rel}:{lineno}  {token}")
+                    continue
+                if is_ignored(token, doc_dir):
                     continue
                 kind = "pattern matches nothing" if is_pattern else "no such path"
                 unresolved.append((rel, lineno, token, kind))
