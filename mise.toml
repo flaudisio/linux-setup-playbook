@@ -18,6 +18,7 @@ _.python.venv = { path = "{{ vars.VENV_DIR }}", create = true }
 ANSIBLE_CONFIG = "{{ config_root }}/ansible.cfg"
 SOPS_DISABLE_VERSION_CHECK = "1"
 SOPS_AGE_KEY_FILE = "{{ env.HOME }}/.config/sops/age/{{ vars.PROJECT_NAME }}.keys.txt"
+PYTHONWARNINGS = "ignore:DSA is deprecated:UserWarning"
 
 [tasks.lint]
 description = "Run lint"
