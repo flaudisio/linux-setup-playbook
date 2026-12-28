@@ -16,6 +16,10 @@ repos:
     hooks:
       - id: yamllint
         entry: yamllint --strict
+  - repo: https://github.com/flaudisio/pre-commit-hooks
+    rev: 57d67258d874ce801c1bfe72d6303e91e26c26e3  # frozen: v0.13.0
+    hooks:
+      - id: check-ansible-galaxy-requirements
   - repo: local
     hooks:
       - id: sops-encrypted
